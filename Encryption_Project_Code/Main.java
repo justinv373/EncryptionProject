@@ -7,7 +7,7 @@ class Main {
 
   void init(){
 
-    char[] alph = new char[61];
+    char[] alph = new char[62];
     alph[0] = 'a'; 
     alph[1] = 'b'; 
     alph[2] = 'c';
@@ -59,19 +59,20 @@ class Main {
     alph[48] = 'W';
     alph[49] = 'X'; 
     alph[50] = 'Y';
-    alph[51] = '0';
-    alph[52] = '1';
-    alph[53] = '2';
-    alph[54] = '3';
-    alph[55] = '4';
-    alph[56] = '5';
-    alph[57] = '6';
-    alph[58] = '7';
-    alph[59] = '8';
-    alph[60] = '9';
+    alph[51] = 'Z';
+    alph[52] = '0';
+    alph[53] = '1';
+    alph[54] = '2';
+    alph[55] = '3';
+    alph[56] = '4';
+    alph[57] = '5';
+    alph[58] = '6';
+    alph[59] = '7';
+    alph[60] = '8';
+    alph[61] = '9';
 
 
-    char[] uni = new char[61];
+    char[] uni = new char[62];
     uni[0] = 5792; 
     uni[1] = 5793; 
     uni[2] = 5794;
@@ -98,7 +99,7 @@ class Main {
     uni[23] = 5815; 
     uni[24] = 5816;
     uni[25] = 5817;  
-    uni[26] = 5818; 
+    uni[26] = 5818; //A
     uni[27] = 5819; 
     uni[28] = 5820;
     uni[29] = 5821; 
@@ -124,7 +125,7 @@ class Main {
     uni[49] = 5841; 
     uni[50] = 5842;
     uni[51] = 5843;
-    uni[52] = 5844;
+    uni[52] = 5844; //0
     uni[53] = 5845;
     uni[54] = 5846;
     uni[55] = 5847;
@@ -133,13 +134,16 @@ class Main {
     uni[58] = 5850;
     uni[59] = 5851;
     uni[60] = 5852;
+    uni[60] = 5853;
+      
 
-    print(indexOf('e', alph));
-    print(indexOf((char)5796, uni));
+    print(indexOf('e',alph));
+    print(indexOf((char)5796,uni));
     
     String file = Input.readFile("Original.txt");
     String encodedMsg = subEncryption(file,alph,uni);
-    Input.writeFile("Encode.txt",encodedMsg);
+    String shiftedMsg = shiftMsg(encodedMsg,alph,uni);
+    Input.writeFile("Encode.txt",shiftedMsg);
 
     String decodedMsg = subEncryption(encodedMsg, uni, alph);
     Input.writeFile("Decode.txt", decodedMsg);
@@ -147,33 +151,54 @@ class Main {
     
   }
 
-  String subEncryption(String s, char[] alph, char[] uni){
+  String shiftMsg(String s, char[] alph, char[] uni){
     int shift = randInt(1, 26);
     char keyChar = (char)(5792 + shift);
     String bld = "" + keyChar;
 
-    for(int x = 0; x <= s.length()-1; x++){
+    for(int x = 0; x <= s.length() - 1; x++){
       char ch = s.charAt(x);
       int ascii = (int) ch;
-      if(ch >= 'A' && ch <= 'Z')
-        ascii += shift;
-      if(ascii > 90)
-        ascii -= 26;
-      else if(ch >= 'a' && ch <= 'z')
-        ascii += shift;
-      if(ascii > 122)
-          ascii -= 26;
+
+      if(ascii == 'Z'){
+        ascii = 5818;
+        ascii += shift - 1;
       }
+      else if(ascii == 'z'){
+        ascii = 5792;
+        ascii += shift - 1;
+      }
+      else{
+        ascii += shift;
+      }
+
       ch = (char) ascii;
       bld += ch;
     }
     return bld;
-}
+  }
 
+
+  String subEncryption(String s, char[] alph, char[] uni){
+    String bld="";
+    char ch ='\0';
+    int index=0;
+    for(int x=0; x<=s.length()-1; x++){
+      ch=s.charAt(x);
+      index=indexOf(ch,alph);
+      if(index!=-1){
+        bld+=uni[index];
+      }
+      else{
+        bld+=ch;
+      }
+    }
+    return bld;
+  }
   
-  int indexOf(char ch, char[] uni){
-    for(int x=0; x<=uni.length-1; x++){
-      if(uni[x]==ch){
+  int indexOf(char ch, char[] arry){
+    for(int x=0; x<=arry.length-1; x++){
+      if(arry[x]==ch){
         return x;
       }
     }
@@ -183,3 +208,5 @@ class Main {
     int range = upper - lower;
     return (int)(Math.random()*range+lower);
   }
+
+}
