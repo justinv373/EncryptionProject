@@ -36,8 +36,8 @@ class Main {
     alph[25] = 'z';
     alph[26] = 'A'; 
     alph[27] = 'B'; 
-    alph[28] = 'B';
-    alph[29] = 'C'; 
+    alph[28] = 'C';
+    alph[29] = 'D'; 
     alph[30] = 'E';
     alph[31] = 'F'; 
     alph[32] = 'G'; 
@@ -134,16 +134,16 @@ class Main {
     uni[58] = 5850;
     uni[59] = 5851;
     uni[60] = 5852;
-    uni[60] = 5853;
+    uni[61] = 5853;
       
 
     print(indexOf('e',alph));
     print(indexOf((char)5796,uni));
     
     String file = Input.readFile("Original.txt");
-    String encodedMsg = subEncryption(file,alph,uni);
-    String shiftedMsg = shiftMsg(encodedMsg,alph,uni);
-    Input.writeFile("Encode.txt",shiftedMsg);
+    String shiftedMsg = shiftMsg(file,alph,uni);
+    String encodedMsg = subEncryption(shiftedMsg,alph,uni);
+    Input.writeFile("Encode.txt",encodedMsg);
 
     String decodedMsg = subEncryption(encodedMsg, uni, alph);
     Input.writeFile("Decode.txt", decodedMsg);
@@ -160,17 +160,19 @@ class Main {
       char ch = s.charAt(x);
       int ascii = (int) ch;
 
-      if(ascii == 'Z'){
-        ascii = 5818;
-        ascii += shift - 1;
-      }
-      else if(ascii == 'z'){
-        ascii = 5792;
-        ascii += shift - 1;
-      }
-      else{
+      if(ascii >= 'A' && ascii <= 'Z'){
         ascii += shift;
+        if(ascii > 'Z'){
+          ascii -= 26;
+        }
       }
+      else if(ascii >= 'a' && ascii <= 'z'){
+        ascii += shift;
+        if(ascii > 'z'){
+          ascii -= 26;
+        }
+      }
+
 
       ch = (char) ascii;
       bld += ch;
