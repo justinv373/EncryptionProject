@@ -145,8 +145,11 @@ class Main {
     String encodedMsg = subEncryption(shiftedMsg,alph,uni);
     Input.writeFile("Encode.txt",encodedMsg);
 
-    String decodedMsg = subEncryption(encodedMsg, uni, alph);
+    String encodedMsg2 = Input.readFile("Encode.txt");
+    String turnbackMsg = subEncryption(encodedMsg2, uni, alph); 
+    String decodedMsg = uncodeMsg(turnbackMsg, alph, uni);    
     Input.writeFile("Decode.txt", decodedMsg);
+
     
     
   }
@@ -197,6 +200,41 @@ class Main {
     }
     return bld;
   }
+
+String uncodeMsg(String s, char[] alph, char[] uni) {
+    // Index 0 was converted from Runic (5792 + shift) into a letter by subEncryption
+    char keyChar = s.charAt(0);
+    int shift = indexOf(keyChar, alph); // Finds the exact shift (1 to 25)
+    
+    String bld = "";
+
+    // Start at index 1 to skip the key character
+    for (int x = 1; x <= s.length() - 1; x++) {
+        char ch = s.charAt(x);
+        int ascii = (int) ch;
+
+        // Check if uppercase letter (A-Z)
+        if (ascii >= 'A' && ascii <= 'Z') {
+            ascii -= shift;
+            if (ascii < 'A') {
+                ascii += 26;
+            }
+        }
+        // Check if lowercase letter (a-z)
+        else if (ascii >= 'a' && ascii <= 'z') {
+            ascii -= shift;
+            if (ascii < 'a') {
+                ascii += 26;
+            }
+        }
+
+        ch = (char) ascii;
+        bld += ch;
+    }
+    return bld;
+}
+
+
   
   int indexOf(char ch, char[] arry){
     for(int x=0; x<=arry.length-1; x++){
