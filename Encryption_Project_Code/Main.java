@@ -141,17 +141,17 @@ class Main {
     print(indexOf((char)5796,uni));
     
     String file = Input.readFile("Original.txt");
-    String shiftedMsg = shiftMsg(file,alph,uni);
+    String reversedMsg = reverseWords(file); 
+    String shiftedMsg = shiftMsg(reversedMsg,alph,uni);
     String encodedMsg = subEncryption(shiftedMsg,alph,uni);
     Input.writeFile("Encode.txt",encodedMsg);
 
     String encodedMsg2 = Input.readFile("Encode.txt");
     String turnbackMsg = subEncryption(encodedMsg2, uni, alph); 
-    String decodedMsg = uncodeMsg(turnbackMsg, alph, uni);    
+    String unshiftedMsg = uncodeMsg(turnbackMsg, alph, uni);   
+    String decodedMsg = reverseWords(unshiftedMsg);   
     Input.writeFile("Decode.txt", decodedMsg);
 
-    
-    
   }
 
   String shiftMsg(String s, char[] alph, char[] uni){
@@ -229,6 +229,24 @@ class Main {
     return bld;
 }
 
+  String reverseWords(String s){
+    String bld = "";
+    String word = "";
+
+    for(int x = 0; x <= s.length() - 1; x++){
+      char ch = s.charAt(x);
+
+      if((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9')){
+        word = ch + word;
+      }else{
+        bld += word + ch;
+        word = "";
+      }
+    }
+
+    bld += word;
+    return bld;
+  }
   
   int indexOf(char ch, char[] arry){
     for(int x=0; x<=arry.length-1; x++){
