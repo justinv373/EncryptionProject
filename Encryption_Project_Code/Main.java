@@ -201,7 +201,7 @@ class Main {
     return bld;
   }
 
-  String uncodeMsg(String s, char[] alph, char[] uni) {
+  String uncodeMsg(String s, char[] alph, char[] uni){
     char keyChar = s.charAt(0);
     int shift = indexOf(keyChar, alph);
     String bld = "";
